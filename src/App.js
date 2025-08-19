@@ -1,24 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+
+
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import Customers from "./pages/Customers";
+import ProtectedRoute from "./components/ProtectedRoute";
+import "./styles.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      {/* Root path redirects to login */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+
+      {/* Public route */}
+      <Route path="/login" element={<Login />} />
+
+      {/* Protected customers route */}
+      <Route
+        path="/customers"
+        element={
+          <ProtectedRoute>
+            <Customers />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Optional: Add more protected routes here in future */}
+      {/* Example: /reports */}
+      {/* <Route
+        path="/reports"
+        element={
+          <ProtectedRoute>
+            <Reports />
+          </ProtectedRoute>
+        }
+      /> */}
+
+      {/* Fallback: redirect unknown routes to login */}
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
   );
 }
 
